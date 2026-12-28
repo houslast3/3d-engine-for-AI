@@ -1,0 +1,3 @@
+// Nexo · gera as texturas de camadas.js fora da thread principal (o código da receita chega como texto da própria engine)
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), clamp01 = x => clamp(x, 0, 1), sorte = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+self.onmessage = ({ data: d }) => { try { const px = new Function('clamp', 'clamp01', 'return ' + d.codigo)(clamp, clamp01)(d.n, sorte(d.spec && d.spec.semente || 7), d.spec); self.postMessage({ id: d.id, px }, [px.buffer]); } catch (e) { self.postMessage({ id: d.id, erro: String(e) }); } };

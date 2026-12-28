@@ -1,0 +1,17 @@
+{
+  "title": "{{TITULO}}", "subtitle": "Seis checkpoints, uma volta, um minuto.", "seed": 5, "meta": { "tempo": 1 },
+  "environment": { "time": 16.5, "clouds": 0.35, "fog": 0.003 },
+  "post": { "bloom": true, "ao": true, "vignette": 0.25 },
+  "player": { "mode": "third", "position": [-6, 0, 74], "yaw": -90 },
+  "config": { "vehicle": { "maxSpeed": 24, "accel": 9, "turn": 1.8 } },
+  "ui": {
+    "menu": { "keys": [["W / S", "acelerar / frear"], ["A / D", "virar"], ["V", "trocar a câmera"], ["E", "entrar / sair do carro"], ["R", "voltar à pista"]] },
+    "intro": "Passe pelos 6 checkpoints na ordem antes de o tempo acabar. O relógio começa quando o carro anda.",
+    "hud": { "crosshair": false }
+  },
+  "audio": { "ambience": ["wind"], "music": "adventure" },
+  "objects": [
+    { "id": "chao", "type": "terrain", "params": { "size": 360, "height": 1, "mountains": 0, "flat": [[0, 0, 172]] } },
+    { "id": "limite", "type": "fenceRect", "params": { "rect": [-115, -115, 115, 115], "style": "metal" } }
+  ]
+}

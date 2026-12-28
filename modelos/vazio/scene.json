@@ -1,0 +1,13 @@
+{
+  "title": "{{TITULO}}", "subtitle": "Escreva aqui a ideia do jogo.", "seed": 1, "meta": { "tempo": 3 },
+  "environment": { "time": 17, "clouds": 0.4 },
+  "post": { "bloom": true, "ao": true, "vignette": 0.25 },
+  "player": { "mode": "third", "position": [0, 0, 10] },
+  "ui": { "menu": true, "intro": "Bem-vindo!", "hud": { "crosshair": false } },
+  "audio": { "ambience": ["wind"] },
+  "objects": [
+    { "id": "chao", "type": "terrain", "params": { "size": 120, "height": 1, "mountains": 0, "flat": [[0, 0, 40]] } },
+    { "id": "arvores", "type": "scatter", "params": { "prefab": "tree", "count": 14, "area": [-35, -35, 35, 35], "avoid": [[-9, -9, 9, 14]], "seed": 4 } },
+    { "id": "cubo", "type": "shape", "position": [0, 1, 0], "params": { "code": "F.cube(1, 1, 1, { bevel: 0.08 }).mat('gold')" }, "scripts": [{ "name": "Rotate", "params": { "speed": [0, 60, 0] } }] }
+  ]
+}

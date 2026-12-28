@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script id="nexo-boot">(function(){var N=window.NexoNative,shown=false;
+function show(m){if(window.game&&window.game.ready)return;if(shown)return;shown=true;
+ try{if(N&&N.status){N.status(String(m),true);return;}}catch(e){}
+ var d=document.getElementById('nexo-boot-err')||document.createElement('div');d.id='nexo-boot-err';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#0b0d12;color:#ffd7d7;font:14px/1.5 monospace;padding:18px;white-space:pre-wrap;overflow:auto';d.textContent='O jogo não abriu:\n\n'+m+'\n\nAparelho: '+navigator.userAgent;(document.body||document.documentElement).appendChild(d);}
+window.__nexoBootFail=show;
+if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')))show('Este WebView é antigo demais (sem import maps). Atualize "Android System WebView" e "Chrome" na Play Store.');
+window.addEventListener('error',function(e){if(e&&e.target&&e.target!==window){if(e.target.tagName==='SCRIPT')show('não carregou: '+e.target.src);return;}show((e.message||e)+(e.filename?'\n'+e.filename+':'+e.lineno:''));},true);
+window.addEventListener('unhandledrejection',function(e){show('promessa: '+((e.reason&&(e.reason.stack||e.reason.message))||e.reason));});
+window.__nexoStage=window.__nexoStage||'carregando os módulos (three.js + nexo)';
+function beat(){try{if(N&&N.beat)N.beat(String(window.__nexoStage||''));}catch(e){}}beat();var iv=setInterval(function(){beat();if(window.game&&window.game.ready&&window.__nexoReadySent)clearInterval(iv);},1500);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Demolição</title>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.webgpu.min.js",
+  "three/webgpu": "./vendor/three/build/three.webgpu.min.js",
+  "three/tsl": "./vendor/three/build/three.tsl.min.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body style="margin:0;background:#07090d">
+<script type="module">
+  import { Nexo } from './nexo/nexo.js';
+  import montar from './scripts/demolicao.js';
+  window.game = await Nexo.create({ scene: 'scene.json', build: montar });
+</script>
+</body>
+</html>

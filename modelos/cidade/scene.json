@@ -1,0 +1,12 @@
+{
+  "title": "{{TITULO}}", "subtitle": "Derrube 5 prédios antes de o tempo acabar.", "seed": 3, "meta": { "tempo": 3 },
+  "environment": { "time": 16.9, "clouds": 0.45, "fog": 0.0028, "ambient": 0.62, "envIntensity": 0.6 },
+  "post": { "bloom": true, "ao": false, "vignette": 0.25, "bloomStrength": 0.34, "bloomThreshold": 0.85 },
+  "celular": { "fpsMax": 60, "resolucao": 0.52, "resolucaoMax": 0.52, "sombras": false, "bloom": false, "ao": false },
+  "player": { "mode": "fly", "position": [6, 17, 66], "yaw": 4, "flashlight": false },
+  "config": { "player": { "flySpeed": 11, "flyRunSpeed": 26 } },
+  "ui": { "menu": { "keys": [["W A S D", "voar"], ["Mouse", "mirar"], ["Clique", "lançar"], ["1 2 3", "trocar a carga"], ["G", "trocar o céu"], ["F", "trocar o filtro"]] }, "save": false, "preJogo": false, "hud": { "crosshair": true, "score": true } },
+  "audio": { "ambience": ["wind"] },
+  "bindings": { "carga1": ["Digit1"], "carga2": ["Digit2"], "carga3": ["Digit3"], "ceu": ["KeyG"], "filtro": ["KeyF"] },
+  "objects": []
+}

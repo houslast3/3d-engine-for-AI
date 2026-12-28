@@ -1,0 +1,86 @@
+{
+ "bola": {
+  "q": 384,
+  "zoom": [
+   0.42,
+   1.3,
+   0.6
+  ],
+  "solo": 1,
+  "T": 2.7,
+  "exp": 1.6,
+  "col": 8,
+  "laco": false,
+  "canais": "rgba"
+ },
+ "agua": {
+  "q": 384,
+  "zoom": [
+   0.4,
+   1.3,
+   0.6
+  ],
+  "solo": 1,
+  "T": 2.3,
+  "exp": 1.3,
+  "col": 8,
+  "laco": false,
+  "canais": "rga"
+ },
+ "terra": {
+  "q": 320,
+  "zoom": [
+   0.4,
+   1.25,
+   0.55
+  ],
+  "solo": 1,
+  "T": 2.5,
+  "exp": 1.45,
+  "col": 8,
+  "laco": false,
+  "canais": "rga"
+ },
+ "ar": {
+  "q": 320,
+  "zoom": [
+   0.36,
+   1.05,
+   0.55
+  ],
+  "solo": 0,
+  "T": 2.0,
+  "exp": 1.6,
+  "col": 8,
+  "laco": false,
+  "canais": "rgba"
+ },
+ "chama": {
+  "q": 256,
+  "zoom": [
+   0.85,
+   0.85,
+   1.0
+  ],
+  "solo": 1,
+  "T": 2.2,
+  "exp": 1.0,
+  "col": 8,
+  "laco": true,
+  "canais": "rgba"
+ },
+ "fumaca": {
+  "q": 256,
+  "zoom": [
+   0.5,
+   1.0,
+   0.6
+  ],
+  "solo": 0,
+  "T": 3.0,
+  "exp": 1.35,
+  "col": 8,
+  "laco": false,
+  "canais": "rga"
+ }
+}

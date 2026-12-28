@@ -1,0 +1,23 @@
+{
+ "version": "0.0.1",
+ "configurations": [
+  {
+   "name": "foto3d",
+   "runtimeExecutable": "node",
+   "runtimeArgs": [
+    "projetos/foto3d/servidor.mjs",
+    "8095"
+   ],
+   "port": 8095
+  },
+  {
+   "name": "nexo",
+   "runtimeExecutable": "node",
+   "runtimeArgs": [
+    "ferramentas/servidor-rede.mjs",
+    "8791"
+   ],
+   "port": 8791
+  }
+ ]
+}

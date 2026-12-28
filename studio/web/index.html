@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio/style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">Nexo <b>Studio</b></div>
+  <select id="proj" title="Projeto aberto"></select>
+  <button id="bNovo" title="Criar um projeto novo a partir de um modelo">Novo</button>
+  <div class="sep"></div>
+  <div class="seg" id="modo">
+    <button data-m="play" class="on" title="Jogar (F5)">▶ Jogar</button>
+    <button data-m="edit" title="Editar: câmera livre, clique para selecionar (F6)">✥ Editar</button>
+  </div>
+  <div class="seg" id="ferr" title="Ferramenta do gizmo">
+    <button data-t="translate" class="on" title="Mover (W)">Mover</button>
+    <button data-t="rotate" title="Girar (E)">Girar</button>
+    <button data-t="scale" title="Escalar (R)">Escalar</button>
+  </div>
+  <label class="chk" title="Encaixar na grade (0,5 m / 15°)"><input type="checkbox" id="snap"> grade</label>
+  <div class="grow"></div>
+  <span id="atividade" class="ativ"></span>
+  <button id="bRecarregar" title="Recarregar o jogo">⟳</button>
+  <button id="bAba" title="Abrir o jogo numa aba nova">↗</button>
+  <button id="bExportar" title="Exportar o jogo para web: gera a pasta export/ pronta para publicar + jogar.bat">Exportar</button>
+  <button id="bApk" title="Gerar APK Android">APK</button>
+  <span id="lan" class="lan" title="Abra no celular (mesma rede Wi-Fi)"></span>
+</header>
+
+<main id="main">
+  <aside id="esq">
+    <div class="ptitle">Cena <span class="cnt" id="nObj"></span><button class="mini" id="bAdd" title="Adicionar objeto">＋</button></div>
+    <input id="filtro" placeholder="filtrar…" spellcheck="false">
+    <div id="hier" class="lista"></div>
+    <div class="ptitle">Arquivos <button class="mini" id="bNovoArq" title="Novo arquivo">＋</button></div>
+    <div id="arqs" class="lista arqs"></div>
+  </aside>
+
+  <section id="centro">
+    <div id="vista">
+      <iframe id="jogo" allow="autoplay; fullscreen; gamepad; xr-spatial-tracking; camera; microphone; accelerometer; gyroscope"></iframe>
+      <div id="dica" class="dica"></div>
+    </div>
+    <div id="baixo">
+      <nav id="abas">
+        <button data-aba="console" class="on">Console <span id="nErr" class="badge"></span></button>
+        <button data-aba="codigo">Código <span id="arqAtual" class="muted"></span></button>
+        <button data-aba="ia">IA</button>
+        <button data-aba="robo">Robô de teste</button>
+        <button data-aba="scanner">Scanner de fotos</button>
+        <button data-aba="sons">Sons 3D</button>
+        <div class="grow"></div>
+        <button id="bMax" title="Aumentar painel">⇕</button>
+      </nav>
+      <div class="aba on" id="aba-console">
+        <div id="console" class="log"></div>
+        <form id="evalForm"><input id="evalIn" placeholder="JavaScript no jogo (ex.: game.player.position)  ·  Enter executa" spellcheck="false"></form>
+      </div>
+      <div class="aba" id="aba-codigo">
+        <div class="cod-bar"><span id="codNome" class="muted">abra um arquivo à esquerda</span><div class="grow"></div><button id="bSalvar" disabled>Salvar (Ctrl+S)</button></div>
+        <textarea id="cod" spellcheck="false" wrap="off"></textarea>
+      </div>
+      <div class="aba" id="aba-ia">
+        <div id="iaCfg" class="iacfg">
+          <input id="iaKey" type="password" placeholder="Chave da API Anthropic (sk-ant-…) — fica só neste navegador" autocomplete="off">
+          <input id="iaModel" placeholder="modelo" value="claude-opus-5-5" title="Modelo">
+          <select id="iaEsforco" title="Esforço"><option>low</option><option>medium</option><option selected>high</option><option>xhigh</option><option>max</option></select>
+          <button id="iaLimpar" title="Nova conversa">Nova</button>
+        </div>
+        <div id="iaMsgs" class="ia-msgs"></div>
+        <form id="iaForm" class="ia-form">
+          <label class="anexo" title="Anexar fotos (a IA vê as imagens; use com o scanner)"><input type="file" id="iaFotos" accept="image/*" multiple hidden>📎</label>
+          <div id="iaAnexos" class="anexos"></div>
+          <textarea id="iaIn" rows="2" placeholder="Descreva o jogo ou a mudança. Ex.: “crie uma vila à beira do lago com 3 missões, um chefe no castelo e sons 3D”. Enter envia · Shift+Enter quebra linha"></textarea>
+          <button id="iaEnviar">Enviar</button>
+        </form>
+      </div>
+      <div class="aba" id="aba-robo">
+        <div class="robo-bar">
+          <button id="roboRodar" class="prim">Rodar robô</button>
+          <label class="chk"><input type="checkbox" id="roboMp"> testar multijogador</label>
+          <label class="chk"><input type="checkbox" id="roboUi" checked> testar interface</label>
+          <label class="chk" title="Assa sombras, ambiente, luzes, lanterna e reflexos por célula em scripts/bake-luz.json (experimental)"><input type="checkbox" id="roboBake"> assar luz (bake)</label>
+          <label>tempo máx. <input id="roboTempo" type="number" value="240" min="20" step="10" style="width:60px"> s</label>
+          <div class="grow"></div><div id="roboProg" class="prog"><i></i></div><span id="roboFase" class="muted"></span>
+        </div>
+        <div id="roboRel" class="relatorio"><p class="muted">O robô joga sozinho: mapeia o nível, procura brechas e lugares inalcançáveis, testa portas/escadas/paredes, pega recursos, enfrenta chefes, demole casas, anda pelo mapa inteiro, tenta zerar no tempo estimado e testa a interface. Ele mesmo fotografa e diagnostica os problemas: cada foto vem agrupada com lugar/posição e o tipo de erro/achado detectado, além de fotos dos objetos criados para a IA inspecionar. Use “Corrigir tudo com IA” para mandar relatório + fotos juntos numa única chamada.</p></div>
+      </div>
+      <div class="aba" id="aba-scanner">
+        <div class="scan">
+          <label id="scanDrop" class="drop"><input type="file" id="scanFotos" accept="image/*" multiple hidden><b>Arraste fotos de um ambiente</b><span>ou clique para escolher. Uma ou mais fotos do mesmo lugar.</span></label>
+          <div class="scan-opc">
+            <label>Nome <input id="scanNome" value="sala"></label>
+            <label>Qualidade <select id="scanModo"><option value="fast">rápida</option><option value="balanced">equilibrada</option><option value="ultra">máxima</option></select></label>
+            <button id="scanIr" class="prim" disabled>Escanear</button>
+            <span id="scanStatus" class="muted"></span>
+          </div>
+          <div id="scanRes" class="scan-res"></div>
+        </div>
+      </div>
+      <div class="aba" id="aba-sons">
+        <div class="sons-bar"><input id="somFiltro" placeholder="filtrar sons…"><label>variação <input id="somSeed" type="number" value="7" style="width:60px"></label><div class="grow"></div><span class="muted" id="somAlvo">selecione um objeto para anexar som 3D</span><button id="falasLista" title="Gera vozes/falas.json com todas as falas do jogo (para gravar ou gerar as vozes)">Lista de falas p/ dublar</button><button id="somAssar" title="Grava os sons usados em sons/ do projeto (jogo offline / APK)">Gravar sons no projeto</button></div>
+        <div id="sons" class="sons"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="dir">
+    <div class="ptitle">Inspetor</div>
+    <div id="insp" class="insp"><p class="muted">Clique num objeto na cena (modo Editar) ou na lista.</p></div>
+  </aside>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast"></div>
+<script type="module" src="/studio/app.js"></script>
+</body>
+</html>

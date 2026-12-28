@@ -1,0 +1,34 @@
+[
+  {
+    "id": "passos-suaves",
+    "name": "Passos suaves",
+    "category": "sfx",
+    "group": "movimento",
+    "duration": 4.1,
+    "file": "passos-suaves.wav"
+  },
+  {
+    "id": "porta-abrindo",
+    "name": "Porta abrindo",
+    "category": "sfx",
+    "group": "porta",
+    "duration": 3.3,
+    "file": "porta-abrindo.wav"
+  },
+  {
+    "id": "andando-madeira",
+    "name": "Andando na madeira",
+    "category": "sfx",
+    "group": "movimento",
+    "duration": 4.2,
+    "file": "andando-madeira.wav"
+  },
+  {
+    "id": "vento-exterior-casa",
+    "name": "Vento externo da casa",
+    "category": "ambiente",
+    "group": "clima",
+    "duration": 14.0,
+    "file": "vento-exterior-casa.wav"
+  }
+]

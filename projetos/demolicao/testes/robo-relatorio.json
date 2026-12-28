@@ -1,0 +1,193 @@
+{
+ "quando": "2026-12-28T00:24:32.984Z",
+ "titulo": "Demolição",
+ "problemas": [],
+ "avisos": [],
+ "erros": [],
+ "desempenho": {
+  "draws": 0,
+  "triangulos": 0,
+  "onde": "",
+  "travadas": [],
+  "medidas": [
+   {
+    "onde": "(6.0, 17.0, 66.0)",
+    "fps": 58,
+    "fps_min": 52,
+    "draws": 137,
+    "triangulos": 1801883
+   }
+  ]
+ },
+ "ui": {
+  "elementos": [
+   {
+    "fase": "menu",
+    "texto": "Jogar",
+    "visivel": true,
+    "coberto": false,
+    "clicavel": true,
+    "pequeno": false,
+    "cortado": false
+   },
+   {
+    "fase": "menu",
+    "texto": "Opções",
+    "visivel": true,
+    "coberto": false,
+    "clicavel": true,
+    "pequeno": false,
+    "cortado": false
+   },
+   {
+    "fase": "pausa",
+    "texto": "Continuar",
+    "visivel": true,
+    "coberto": false,
+    "clicavel": true,
+    "pequeno": false,
+    "cortado": false
+   },
+   {
+    "fase": "pausa",
+    "texto": "Opções",
+    "visivel": true,
+    "coberto": false,
+    "clicavel": true,
+    "pequeno": false,
+    "cortado": false
+   },
+   {
+    "fase": "pausa",
+    "texto": "Menu principal",
+    "visivel": true,
+    "coberto": false,
+    "clicavel": true,
+    "pequeno": false,
+    "cortado": false
+   }
+  ],
+  "problemas": []
+ },
+ "sons": {
+  "citados": 1
+ },
+ "mapa": {
+  "celula_m": 0.5,
+  "area_m": [
+   140,
+   140
+  ],
+  "nos": 0,
+  "alcancaveis": 0,
+  "brechas": [],
+  "presos": []
+ },
+ "_inicio": [
+  6,
+  66
+ ],
+ "alvos": [],
+ "_alvosPos": [],
+ "estrutura": {
+  "escadas": [],
+  "portas": [],
+  "paredes": []
+ },
+ "objetos": [],
+ "fps": {
+  "min": 52,
+  "medio": 58
+ },
+ "fotosResumo": {
+  "total": 3,
+  "por_grupo": {
+   "tela": {
+    "total": 3,
+    "com_erro": 0
+   }
+  }
+ },
+ "duracao_s": 6.5,
+ "nota": 100,
+ "ok": true,
+ "texto": "ROBÔ DE TESTES · Demolição · nota 100/100 · SEM PROBLEMAS\nmapa: 0/0 pontos alcançáveis (grade de 0.5 m, área 140×140 m), 0 brecha(s)\nalvos: 0 (0 alcançáveis)\nfotos: 3 agrupadas (tela: 3) — cada uma traz lugar/posição e erro/achado detectado pelo robô\nfps medido em (6.0, 17.0, 66.0): 58 (piores quadros 52) · 137 draw calls\ninterface: 5 elementos verificados\nfps: 58, piores quadros 52 · teste levou 6.5 s",
+ "analise": "# Robô de testes: Demolição (nota 100/100)\n\nImagem única: `robo-prancha.jpg`. O número de cada foto (#n) é o mesmo no mapa, na legenda e abaixo. Borda vermelha = erro, amarela = observação.\n\n## Corrigir agora (0)\nNada.\n\n## Observações (0)\nNada.\n\n## Medidas\n- Jogo: não jogou (só mapa)\n- Alvos alcançáveis: 0 de 0\n- Desempenho: 58 fps, piores quadros 52\n- Interface: 5 elementos testados\n\n## Olhe a imagem e julgue o que o robô não sabe\n- O jogo parece o que foi pedido? Escala, materiais, luz e espaços vazios fazem sentido?\n- Água, poças e terrenos têm forma natural? Personagens e móveis estão no lugar certo?\n- Menu, HUD e pausa: texto legível, nada cortado ou em cima do outro?\n- O mapa tem área verde contínua até todos os alvos?\n\nCorrija tudo de uma vez e rode o robô de novo só para confirmar.",
+ "naPrancha": [
+  1,
+  2
+ ],
+ "pranchaTam": [
+  1920,
+  1364
+ ],
+ "fotos": [
+  {
+   "n": 1,
+   "grupo": "tela",
+   "tipo": "interface",
+   "rotulo": "Menu principal",
+   "objeto": null,
+   "onde": null,
+   "pos": null,
+   "erro": null,
+   "achados": [],
+   "analise": {
+    "luz_media": 63.4,
+    "contraste": 34.1,
+    "escuro_pct": 0,
+    "estourado_pct": 0,
+    "saturacao": 0.23,
+    "cores": 113,
+    "regiao": null
+   },
+   "regiao": null,
+   "arquivo": "robo-fotos/001-tela-Menu_principal.jpg"
+  },
+  {
+   "n": 2,
+   "grupo": "tela",
+   "tipo": "interface",
+   "rotulo": "Jogando: HUD",
+   "objeto": null,
+   "onde": null,
+   "pos": null,
+   "erro": null,
+   "achados": [],
+   "analise": {
+    "luz_media": 134.6,
+    "contraste": 57.6,
+    "escuro_pct": 0,
+    "estourado_pct": 0.1,
+    "saturacao": 0.25,
+    "cores": 265,
+    "regiao": null
+   },
+   "regiao": null,
+   "arquivo": "robo-fotos/002-tela-Jogando_HUD.jpg"
+  },
+  {
+   "n": 3,
+   "grupo": "tela",
+   "tipo": "interface",
+   "rotulo": "Menu de pausa",
+   "objeto": null,
+   "onde": null,
+   "pos": null,
+   "erro": null,
+   "achados": [],
+   "analise": {
+    "luz_media": 71.2,
+    "contraste": 37.7,
+    "escuro_pct": 0,
+    "estourado_pct": 0,
+    "saturacao": 0.23,
+    "cores": 138,
+    "regiao": null
+   },
+   "regiao": null,
+   "arquivo": "robo-fotos/003-tela-Menu_de_pausa.jpg"
+  }
+ ],
+ "console": []
+}

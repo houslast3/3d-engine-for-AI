@@ -1,0 +1,160 @@
+{
+ "title": "Demolição",
+ "subtitle": "Escolha a carga, mire num prédio e derrube a cidade.",
+ "seed": 3,
+ "meta": {
+  "tempo": 5
+ },
+ "environment": {
+  "time": 16.9,
+  "clouds": 0.45,
+  "fog": 0.0028,
+  "ambient": 0.62,
+  "envIntensity": 0.6
+ },
+ "celular": {
+  "fpsMax": 60,
+  "resolucao": 0.52,
+  "resolucaoMax": 0.52,
+  "sombras": false,
+  "bloom": false,
+  "ao": false
+ },
+ "post": {
+  "bloom": true,
+  "ao": false,
+  "ssr": false,
+  "vignette": 0.25,
+  "bloomStrength": 0.34,
+  "bloomThreshold": 0.85
+ },
+ "player": {
+  "mode": "fly",
+  "position": [
+   6,
+   17,
+   66
+  ],
+  "yaw": 4,
+  "flashlight": false
+ },
+ "config": {
+  "player": {
+   "flySpeed": 11,
+   "flyRunSpeed": 26
+  }
+ },
+ "ui": {
+  "menu": {
+   "keys": [
+    [
+     "W A S D",
+     "voar"
+    ],
+    [
+     "Mouse",
+     "mirar"
+    ],
+    [
+     "Clique",
+     "lançar"
+    ],
+    [
+     "1 a 8",
+     "carga"
+    ],
+    [
+     "T",
+     "câmera lenta"
+    ],
+    [
+     "H",
+     "hora do dia"
+    ],
+    [
+     "G",
+     "trocar o céu"
+    ],
+    [
+     "R",
+     "nova cidade"
+    ],
+    [
+     "Espaço / C",
+     "subir / descer"
+    ],
+    [
+     "F",
+     "trocar o filtro"
+    ]
+   ]
+  },
+  "save": false,
+  "preJogo": false,
+  "hud": {
+   "crosshair": false,
+   "health": false,
+   "stamina": false,
+   "minimap": false
+  }
+ },
+ "audio": {
+  "ambience": [
+   "wind"
+  ]
+ },
+ "objects": [],
+ "bindings": {
+  "arma0": [
+   "Digit1"
+  ],
+  "arma1": [
+   "Digit2"
+  ],
+  "arma2": [
+   "Digit3"
+  ],
+  "arma3": [
+   "Digit4"
+  ],
+  "arma4": [
+   "Digit5"
+  ],
+  "arma5": [
+   "Digit6"
+  ],
+  "arma6": [
+   "Digit7"
+  ],
+  "arma7": [
+   "Digit8"
+  ],
+  "lento": [
+   "KeyT"
+  ],
+  "hora": [
+   "KeyH"
+  ],
+  "nova": [
+   "KeyR"
+  ],
+  "fire": [
+   "Mouse0"
+  ],
+  "arma8": [
+   "Digit9"
+  ],
+  "arma9": [
+   "Digit0"
+  ],
+  "arma10": [
+   "Minus"
+  ],
+  "ceu": [
+   "KeyG"
+  ],
+  "filtro": [
+   "KeyF"
+  ]
+ }
+}

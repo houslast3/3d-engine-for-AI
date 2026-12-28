@@ -1,0 +1,151 @@
+{
+ "recorde": {
+  "v": 12
+ },
+ "ultima-base:save": {
+  "v": 1,
+  "ts": 1797770346024,
+  "nome": "solo",
+  "snap": {
+   "rec": {
+    "madeira": 90,
+    "ferro": 45,
+    "concreto": 20,
+    "comida": 48,
+    "agua": 48,
+    "combustivel": 20,
+    "tecnologia": 0,
+    "municao": 30,
+    "energia": 0,
+    "remedio": 5
+   },
+   "pop": 20,
+   "popExtra": 0,
+   "satisfacao": 53,
+   "era": 0,
+   "governo": "conselho",
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    [
+     "centro",
+     1,
+     838,
+     900
+    ],
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fobs": [],
+   "missoes": {},
+   "rastreada": "fundar",
+   "misseis": 0,
+   "radioFeito": false,
+   "armado": false,
+   "rivalHp": 700,
+   "rivalMorto": false,
+   "rival": [
+    [
+     "comandante-rival",
+     700
+    ],
+    [
+     "guarda-rival",
+     110
+    ],
+    [
+     "guarda-rival",
+     110
+    ],
+    [
+     "guarda-rival",
+     110
+    ],
+    [
+     "guarda-rival",
+     110
+    ]
+   ],
+   "eq": [
+    {
+     "id": "w0",
+     "kind": "trab",
+     "n": 3,
+     "x": -8,
+     "z": 104,
+     "modo": "parado",
+     "estado": "parado",
+     "carga": 0,
+     "rec": null
+    },
+    {
+     "id": "w1",
+     "kind": "trab",
+     "n": 3,
+     "x": 8,
+     "z": 104,
+     "modo": "parado",
+     "estado": "parado",
+     "carga": 0,
+     "rec": null
+    },
+    {
+     "id": "w2",
+     "kind": "trab",
+     "n": 3,
+     "x": -8,
+     "z": 88,
+     "modo": "parado",
+     "estado": "parado",
+     "carga": 0,
+     "rec": null
+    },
+    {
+     "id": "w3",
+     "kind": "trab",
+     "n": 3,
+     "x": 8,
+     "z": 88,
+     "modo": "parado",
+     "estado": "parado",
+     "carga": 0,
+     "rec": null
+    }
+   ],
+   "abates": 0,
+   "tempo": 60,
+   "hora": 15.1
+  }
+ }
+}

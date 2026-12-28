@@ -1,0 +1,16 @@
+Demolição — jogo Nexo pronto para jogar e publicar
+=====================================================
+
+JOGAR NO SEU PC
+  Dê dois cliques em jogar.bat: ele sobe um servidor local (Node.js ou Python) e abre o jogo no navegador.
+  Não abra index.html direto (file://): o navegador bloqueia módulos e fetch.
+
+PUBLICAR NA INTERNET (qualquer servidor estático)
+  Envie TODO o conteúdo desta pasta para a raiz (ou uma subpasta) do servidor:
+  index.html, scene.json, scripts/, sons/ (e vozes/, scans/ se existirem), nexo/ ...
+  GitHub Pages, Netlify, Vercel, Cloudflare Pages ou qualquer Nginx/Apache servem sem configuração extra.
+  jogar.bat, servidor.mjs, LEIA-ME.txt e .nexo-export são só para teste local; pode enviar junto ou ignorar.
+
+IMPORTANTE
+  Mantenha a pasta nexo/ ao lado do index.html: o jogo importa ./nexo/nexo.js.
+  Esta pasta (demolicao) já contém tudo o que o jogo precisa para rodar.

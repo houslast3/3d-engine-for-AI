@@ -1,0 +1,52 @@
+{
+  "title": "{{TITULO}}", "subtitle": "Hospital Santa Luzia. Fechado desde 1987. Alguém ainda faz a ronda.", "seed": 7, "meta": { "tempo": 3 },
+  "environment": { "time": 5.4, "clouds": 0.8, "fog": 0.012, "fogColor": "#07090c", "exposure": 0.8, "stars": false },
+  "post": { "bloom": true, "bloomStrength": 0.3, "ao": true, "vignette": 0.5, "contrast": 1.08, "saturation": 0.8 },
+  "player": { "mode": "fps", "position": [3.4, 0, 12], "yaw": 57, "speed": 2.6, "runSpeed": 4.6, "health": 100, "flashlight": true },
+  "ui": { "menu": true, "intro": "Você acordou numa cama da enfermaria. O prédio está sem luz e a saída, trancada. Tem alguém andando no corredor. F liga e desliga a lanterna.", "hud": { "health": true, "stamina": true, "crosshair": true } },
+  "audio": { "ambience": ["cave", "wind"], "music": "dark" },
+  "bindings": { "flashlight": ["KeyF"] },
+  "quests": [{ "id": "fuga", "title": "Saia do hospital", "steps": ["Leia o bilhete na enfermaria", "Ache os 2 fusíveis", "Ache o cartão de acesso", "Religue a força e abra a saída no fim do corredor"] }],
+  "objects": [
+    { "id": "chao", "type": "terrain", "params": { "size": 120, "height": 0.6, "mountains": 0, "flat": [[14, 7.5, 40]] } },
+    { "id": "muro", "type": "fenceRect", "params": { "rect": [-8, -8, 40, 26], "style": "wall" } },
+    { "id": "hospital", "type": "facility", "position": [0, 0, 0],
+      "params": { "bay": 7, "roomDepth": 6, "corridor": 3, "floors": 1, "rooms": ["ward", "reception", "emergency", "office"], "back": ["lab", "storage", "bathroom", "ward"], "tema": "hospital", "portas": { "leste": { "key": "Cartão de acesso" }, "oeste": false }, "sign": "HOSPITAL SANTA LUZIA", "furnish": true } },
+
+    { "id": "mesa-bilhete", "type": "prefab", "position": [0.6, 0, 10.2], "params": { "prefab": "sideTable", "h": 0.6, "color": "#4a3a2c" } },
+    { "id": "bilhete", "type": "note", "name": "Bilhete da enfermeira", "position": [0.6, 0.66, 10.2],
+      "params": { "title": "Bilhete da enfermeira Lúcia", "text": "14 de agosto de 1987, 3h10.\n\nO doutor Anselmo não larga o plantão desde que o filho morreu na emergência. Não dorme, não fala, só anda pelo corredor conferindo leitos. Quem levanta da cama, ele traz de volta.\n\nHoje ele arrancou os dois fusíveis do quadro para ninguém abrir a saída. Vi quando escondeu um no depósito e outro na emergência. O cartão de acesso ficou na sala da diretoria.\n\nSe você acordou, não corra. Ele escuta.\n\nLúcia" } },
+    { "id": "prontuario", "type": "note", "name": "Prontuário", "position": [1.5, 0.95, 3.1],
+      "params": { "title": "Prontuário 0413", "text": "Paciente: Anselmo Prado, médico.\nÓbito: 15 de agosto de 1987, 3h10.\n\nObservação da ronda seguinte: leito vazio. Porta trancada por dentro." } },
+    { "id": "mesa-fusivel-1", "type": "prefab", "position": [11.7, 0, 1.3], "params": { "prefab": "sideTable", "h": 0.6 } },
+    { "id": "fusivel-1", "type": "shape", "name": "Fusível do depósito", "position": [11.7, 0.85, 1.3], "collider": "trigger",
+      "params": { "code": "F.cyl(0.045, 0.045, 0.2).mat('ceramic', { color: '#e8dcc0' }).add(F.cyl(0.05, 0.05, 0.06).move(0, 0.12, 0).mat('copper'), F.cyl(0.05, 0.05, 0.06).move(0, -0.12, 0).mat('copper'), F.cyl(0.047, 0.047, 0.05).glow('#ffb347', 3))" },
+      "scripts": [{ "name": "Rotate", "params": { "speed": [0, 60, 0] } }, { "name": "Pickup", "params": { "item": "Fusível A", "icon": "A", "sound": "metal-click" } }] },
+    { "id": "carrinho-fusivel-2", "type": "prefab", "position": [16, 0, 14], "params": { "prefab": "sideTable", "h": 0.6 } },
+    { "id": "fusivel-2", "type": "shape", "name": "Fusível da emergência", "position": [16, 0.85, 14], "collider": "trigger",
+      "params": { "code": "F.cyl(0.045, 0.045, 0.2).mat('ceramic', { color: '#e8dcc0' }).add(F.cyl(0.05, 0.05, 0.06).move(0, 0.12, 0).mat('copper'), F.cyl(0.05, 0.05, 0.06).move(0, -0.12, 0).mat('copper'), F.cyl(0.047, 0.047, 0.05).glow('#ffb347', 3))" },
+      "scripts": [{ "name": "Rotate", "params": { "speed": [0, 60, 0] } }, { "name": "Pickup", "params": { "item": "Fusível B", "icon": "B", "sound": "metal-click" } }] },
+    { "id": "mesa-cartao", "type": "prefab", "position": [24, 0, 14.1], "params": { "prefab": "sideTable", "h": 0.6 } },
+    { "id": "cartao", "type": "shape", "name": "Cartão de acesso", "position": [24, 0.8, 14.1], "collider": "trigger",
+      "params": { "code": "F.cube(0.2, 0.13, 0.012).mat('plastic', { color: '#d8dde2' }).add(F.cube(0.2, 0.03, 0.014).move(0, 0.035, 0).glow('#ff4433', 2.5), F.cube(0.05, 0.06, 0.014).move(-0.06, -0.02, 0).mat('plastic', { color: '#33506e' }))" },
+      "scripts": [{ "name": "Rotate", "params": { "speed": [0, 60, 0] } }, { "name": "Pickup", "params": { "item": "Cartão de acesso", "icon": "C", "sound": "beep" } }] },
+    { "id": "mesa-kit", "type": "prefab", "position": [15.8, 0, 1.6], "params": { "prefab": "sideTable", "h": 0.6 } },
+    { "id": "kit", "type": "prefab", "name": "Kit de primeiros socorros", "position": [15.8, 0.62, 1.6], "collider": "trigger", "params": { "prefab": "firstAidBox" },
+      "scripts": [{ "name": "Pickup", "params": { "item": "Curativo", "heal": 50, "effect": "heal" } }] },
+
+    { "id": "quadro", "type": "shape", "name": "Quadro de força", "position": [26.2, 1.45, 6.17], "collider": "none",
+      "params": { "code": "F.cube(0.6, 0.8, 0.14).mat('metal', { color: '#5a625c' }).add(F.cube(0.5, 0.5, 0.02).move(0, -0.08, 0.075).mat('metal', { color: '#20242a' }), F.cube(0.04, 0.2, 0.05).move(0.2, 0.1, 0.09).mat('plastic', { color: '#b3261e' }))" },
+      "scripts": [{ "name": "Interactable", "params": { "label": "Encaixar os fusíveis", "event": "quadro" } }] },
+
+    { "id": "medico", "type": "character", "name": "Doutor Anselmo", "position": [21, 0, 7.5], "rotation": [0, 90, 0], "tags": ["inimigo"],
+      "params": { "sex": "m", "age": 62, "height": 1.92, "build": -0.9, "skin": "pale", "hair": { "style": "bald" }, "rosto": { "olheiras": 1, "rugas": 1, "macas": 0.8, "bochechas": -1 }, "outfit": { "shirt": "#8f9a8c", "shirtStyle": "long", "pants": "#6d776c", "shoes": "none" } },
+      "scripts": [{ "name": "Zombie", "params": { "imortal": true, "speed": 0.9, "runSpeed": 2.9, "damage": 14, "rate": 1.4, "sight": 11, "hearing": 14 } }] },
+
+    { "id": "poste", "type": "prefab", "position": [33.5, 0, 11.5], "params": { "prefab": "streetLamp", "color": "#ffd9a0", "intensity": 10 } },
+    { "id": "luz-rua", "type": "light", "position": [32, 4, 8.5], "params": { "kind": "point", "color": "#ffcf95", "intensity": 30, "distance": 18, "flicker": true } },
+    { "id": "ambulancia", "type": "prefab", "position": [35, 0, 3.5], "rotation": [0, 90, 0], "params": { "prefab": "ambulance" } },
+
+    { "id": "fim", "type": "trigger", "position": [30.6, 1, 7.5], "params": { "size": [2, 3, 5], "visible": false },
+      "scripts": [{ "name": "Goal", "params": { "title": "Fim do plantão", "message": "Você saiu do Santa Luzia. Atrás de você, uma voz rouca chama o próximo paciente.", "bloqueado": "Ainda não dá para sair.", "requer": { "itens": ["Fusível A", "Fusível B", "Cartão de acesso"], "notas": 1 } } }] }
+  ]
+}

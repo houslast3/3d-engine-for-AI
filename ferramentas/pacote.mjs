@@ -1,0 +1,8 @@
+// Junta engine + skill + modelos + ferramentas num zip para enviar a outra IA ou computador (sem projetos, backups nem o editor).
+//   node ferramentas/pacote.mjs [saida.zip]
+import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), saida = path.resolve(process.argv[2] || path.join(raiz, 'nexo-para-ia.zip')), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nexo-pacote-')), base = path.join(tmp, 'nexo-para-ia');
+for (const p of ['README.md', 'AGENTS.md', 'CLAUDE.md', 'skills', 'modelos', 'nexo', 'ferramentas', '.claude/skills']) fs.cpSync(path.join(raiz, p), path.join(base, p), { recursive: true, filter: f => !/[\\/](testes|node_modules)([\\/]|$)/.test(f) }); fs.mkdirSync(path.join(base, 'projetos'), { recursive: true });
+fs.writeFileSync(path.join(base, 'projetos/LEIA.txt'), 'Os jogos criados com  node ferramentas/novo.mjs <nome>  aparecem aqui.\n'); fs.rmSync(saida, { force: true });
+const r = process.platform === 'win32' ? spawnSync(path.join(process.env.SystemRoot || 'C:/Windows', 'System32/tar.exe'), ['-a', '-c', '-f', saida, 'nexo-para-ia'], { cwd: tmp, encoding: 'utf8' }) : spawnSync('zip', ['-qr', saida, 'nexo-para-ia'], { cwd: tmp, encoding: 'utf8' }); fs.rmSync(tmp, { recursive: true, force: true });
+if (r.status !== 0 || !fs.existsSync(saida)) { console.error('✖ não consegui criar o zip: ' + (r.stderr || r.error)); process.exit(1); } console.log(`✔ ${saida} (${(fs.statSync(saida).size / 1048576).toFixed(1)} MB)`);
